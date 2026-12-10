@@ -27,10 +27,13 @@ releases.
   CHANGELOG — `just_tooltip` 0.3.0 and 0.4.0 were consecutive breaking
   migrations (e143183, 74637ef). See [`docs/agents/thegraph.md`](../../agents/thegraph.md) References.
 - **Release bar:** before a release, run `pub-ready`. An unpublished tag may
-  move (theflow.md Step 7, maintainer, 2026-07-13).
+  move (theflow.md Step 7, maintainer, 2026-07-13). A tag push starts the
+  publish, so a pushed tag moves only after its run is rejected at the approval.
+- **A tag push publishes.** `.github/workflows/publish.yml` calls `dart-lang/setup-dart`'s reusable `publish.yml@v1` on a `v<major>.<minor>.<patch>` tag: a dry-run, the archive, then the publish in the `pub.dev` GitHub environment, which waits for the maintainer's approval. pub.dev accepts it only because its admin page names this repository, the tag pattern `v{{version}}` and that environment, so the tag must equal `pubspec.yaml`'s `version` (dart.dev *Automated publishing*, 2026-11-18). It installs the latest stable Flutter, not CI's pinned `FLUTTER_VERSION`. A manual run (`workflow_dispatch`) builds and checks the archive without publishing (`test-run`).
 
 ## Code
 - `pubspec.yaml`, `.pubignore`, `CHANGELOG.md`, `README.md`, `LICENSE`
+- `.github/workflows/publish.yml`
 
 ## Reference behaviour
 - `just_tooltip` 0.6.0 `pubspec.yaml` (`flutter: ">=3.32.0"`) and `lib/src/just_tooltip.dart` — `overlayChildLayoutBuilder`, behind the Flutter floor.
